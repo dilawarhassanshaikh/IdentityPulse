@@ -1,0 +1,146 @@
+# IdentityPulse lab walkthrough
+
+**Lab journal — 2026-12-25 | Prototype v0.1.0**
+
+This walkthrough records the development and validation of the research prototype in chronological order. The environment is an authorized, dedicated Microsoft 365 test tenant with Microsoft Entra ID P2. The operator confirmed administrator access for registering the application and consenting to read permissions. No account credentials, tenant IDs, application IDs, access tokens, individual identity records or raw live reports are published here.
+
+## 1. Prepare Windows
+
+Open PowerShell. To install prerequisites using Windows Package Manager:
+
+```powershell
+winget install --id Python.Python.3.12 -e --source winget
+winget install --id Git.Git -e --source winget
+```
+
+Restart PowerShell and verify `python --version` and `git --version`.
+
+**Observed evidence:** Python 3.12.10 and Git 2.56.1.2 were successfully installed on the operator's machine.
+
+![Actual installation screenshot showing successful Python and Git installations](images/01-prerequisites-installed.png)
+
+This is a user-supplied installation screenshot. It contains no tenant credentials or identity data.
+
+## 2. Clone the repository and install the live dependency
+
+Use a normal (non-administrator) PowerShell window:
+
+```powershell
+cd $HOME\Documents
+git clone https://github.com/dilawarhassanshaikh/IdentityPulse.git
+cd IdentityPulse
+python -m pip install -r requirements-live.txt
+```
+
+For future sessions, return to the same repository directory. Do not re-clone over an existing checkout.
+
+## 3. Run the synthetic demonstration
+
+```powershell
+python -m identitypulse demo
+Start-Process .\docs\index.html
+```
+
+**Observed:** The prototype's deterministic fixture performed 116 selective control evaluations versus 371 full evaluations, yielding identical findings across the replay. That is approximately 68.7% fewer control evaluations for this fixture. Eight local unit tests passed at publication.
+
+The operator confirmed the browser opened and displayed synthetic data. The dashboard replays the fixture output; it does not display live tenant data.
+
+[Open the standalone demonstration source](index.html). A screenshot of the operator's demo session is pending.
+
+## 4. Register the lab application in Microsoft Entra ID
+
+Follow [LAB.md](LAB.md) for detailed setup:
+
+1. Use the authorized test tenant, not a production environment.
+2. Register the single-tenant application `IdentityPulse-Lab`.
+3. Enable public client flows for the device-code client if approved by the tenant administrator.
+4. Request the following **delegated, read-only** Microsoft Graph permissions. Review and grant required consent only in the authorized test tenant.
+
+| Permission | Purpose |
+|---|---|
+| User.Read.All | Read user inventory |
+| RoleManagement.Read.Directory | Read direct directory role assignments |
+| Application.Read.All | Read app registrations and ownership / credential metadata |
+| Policy.Read.All | Read Conditional Access policy state |
+| AuditLog.Read.All | Read audit activity for watch mode |
+
+Do not create a client secret for this interactive flow or weaken Conditional Access to bypass authentication requirements. Use only accounts with the required authorized access.
+
+**Observed:** The operator confirmed that the test registration was configured and subsequently authenticated. Sanitized portal screenshots pending. Do not capture device codes, account details, tenant/client IDs or secrets.
+
+## 5. Run the first live baseline
+
+```powershell
+cd $HOME\Documents\IdentityPulse
+$env:IDENTITYPULSE_TENANT_ID = "YOUR_TEST_TENANT_ID"
+$env:IDENTITYPULSE_CLIENT_ID = "YOUR_LAB_APP_CLIENT_ID"
+python -m identitypulse snapshot
+```
+
+Complete Microsoft's device-code sign-in personally using the authorized lab account. Never share the code or credentials.
+
+The private report is written to `private-output/report.json` relative to the project directory. This path is excluded from Git via `.gitignore`. To see aggregate results without displaying the individual findings:
+
+```powershell
+$report = Get-Content .\private-output\report.json -Raw | ConvertFrom-Json
+$report.health
+$report.total
+$report.evaluated
+$report.graph_requests
+$report.statuses
+```
+
+### Verified baseline summary
+
+These aggregate counts were extracted from the operator-supplied live report on 2026-12-25. Individual records and identifiers remain private. The table is an assessment summary, not a claim of overall tenant security.
+
+| Metric | Result |
+|---|---:|
+| Health | ok |
+| Mode | live-lab |
+| Graph requests | 6 |
+| Total control instances | 40 |
+| Evaluated | 40 |
+| Passed | 36 |
+| Failed | 4 |
+| Unknown | 0 |
+| Pass rate (implemented instances only) | 90% |
+
+| Control | Scope | Pass | Fail |
+|---|---|---:|---:|
+| ID-001 | Disabled users with direct active directory role assignments | 34 | 0 |
+| NHI-001 | Application registered ownership | 0 | 3 |
+| NHI-002 | Application credential expiry | 2 | 1 |
+| CA-001 | Designated baseline policy enabled state | Not evaluated | Not evaluated |
+
+Three app registrations had no registered owners. One application had at least one credential reported as expired or expiring within 30 days; v0.1 does not distinguish these states. The Conditional Access control was not included in the uploaded report, consistent with a run without a nominated baseline policy; do not infer tenant compliance for that control.
+
+The successful snapshot is evidence of connectivity and initial evaluation, not proof of event-driven effectiveness. A sanitized PowerShell screenshot of the aggregate output is pending.
+
+## 6. Continuous assessment experiment — in progress
+
+```powershell
+python -m identitypulse watch --interval 30 --reconcile-seconds 600
+```
+
+Authenticate directly with Microsoft if prompted. Keep the process running. Under the lab administrator's authorization, choose an isolated ownerless test app with no production dependencies and assign an approved owner. Avoid changes to privileged roles, credentials or production policies.
+
+Record the time of the change, first resulting assessment, affected controls, Graph request count and whether NHI-001 cleared. Stop with Ctrl+C when finished. Do not publish the raw report.
+
+**Expected result:** The next observed audit event or reconciliation causes the app ownership check to be evaluated and the finding to change from fail to pass. This is a hypothesis, not an observed test outcome. The operator is authenticating for the next phase; detection latency and results are pending.
+
+## 7. Evidence log
+
+| Step | Evidence | Status |
+|---|---|---|
+| Windows prerequisites | Actual installation screenshot above | Verified |
+| Local project and demo | Operator confirmation; reproducible synthetic fixture | Completed, screenshot pending |
+| Lab registration | Operator confirmation | Configured, screenshot pending |
+| Live authentication and baseline | Aggregate metrics extracted from live report | Verified, screenshot pending |
+| Watch + controlled change | Experiment described above | In progress; no results claimed |
+
+For future screenshots, include only a relevant app/command or an aggregate report. Crop or redact user identifiers, tenant identifiers, device codes, session tokens, URLs containing private identifiers, app object IDs and confidential details before sharing. Do not upload live JSON to GitHub.
+
+## Research limitations
+
+The current connector polls audit logs and refreshes full Graph snapshots before selectively evaluating control instances; it does not yet implement push event streaming, targeted API retrieval, or full transitive dependency propagation. The synthetic reduction is a count of control evaluations, not a measured reduction in API calls, detection latency or processing cost. The 6 requests observed in the initial snapshot are not a comparison baseline against a separate method. See [RESEARCH.md](RESEARCH.md) for the research design.

@@ -31,6 +31,10 @@ Open [docs/index.html](docs/index.html) in a browser for the interactive replay 
 
 The included fixture covers 50 users, one application and one baseline policy. It compares every incremental result against a fresh full evaluation, including a simulated missed notification recovered by reconciliation. It counts evaluations, not API savings or detection latency.
 
+## Step-by-step lab evidence
+
+See the [Windows setup and live validation walkthrough](docs/WALKTHROUGH.md) for installation evidence, the synthetic replay, the verified aggregate live baseline, and ongoing controlled-change experiments.
+
 ## Live Entra lab
 
 Follow [the tenant setup and safety guide](docs/LAB.md). Authenticate using Microsoft device-code sign-in. Only use an authorized isolated lab.
