@@ -161,7 +161,20 @@ Expected isolated result: 37 passed, 3 failed (previously 36 passed, 4 failed), 
 | Evaluated control instances | 40 (full baseline) | 4 (incremental result) |
 | Total retained instances | 40 | 40 |
 
-The observed aggregate outcome exactly matches the prediction for removal of one ownership violation, with 90% fewer evaluated control instances relative to the full baseline. Three credential-expiry instance checks are time-sensitive and always run in v0.1; the fourth evaluation is consistent with the changed ownership dependency. Aggregate screenshot evidence alone does not prove the specific instance or audit trigger, so control-level confirmation and audit-event timing are the next validation step. No API savings, detection latency, independent adoption or general enterprise performance claim is made.
+The observed aggregate outcome exactly matches the prediction for removal of one ownership violation, with 90% fewer evaluated control instances relative to the full baseline. Three credential-expiry instance checks are time-sensitive and always run in v0.1; the fourth evaluation is consistent with the changed ownership dependency. Aggregate screenshot evidence alone does not prove the specific instance or audit trigger. The subsequent control-level confirmation below establishes the expected ownership-control status change; audit-event timing and precise trigger-path verification remain pending. No API savings, detection latency, independent adoption or general enterprise performance claim is made.
+
+#### Control-level confirmation — 2026-12-25
+
+The operator filtered the existing live watch report to NHI-001 and grouped by status in a separate PowerShell session. The cropped screenshot confirms the exact expected counts: two failed and one passed. No new assessment was initiated by this read of the report.
+
+![Actual NHI-001 control group result, cropped to omit private path and username](images/06-nhi-001-confirmation.png)
+
+| NHI-001 status | Before (live baseline) | After (live watch report) |
+|---|---:|---:|
+| Fail | 3 | 2 |
+| Pass | 0 | 1 |
+
+**Result:** the observed ownership-control outcome matches the controlled experiment expectation. This verifies one control-level outcome and is consistent with dependency-aware incremental evaluation. Individual object IDs are intentionally not published. The exact triggering audit event versus reconciliation path, elapsed detection time and independent full post-change equivalence were not measured. The prototype still collects full snapshots, so the 90% evaluation reduction is not a Graph API reduction.
 
 ## 7. Evidence log
 
@@ -172,7 +185,7 @@ The observed aggregate outcome exactly matches the prediction for removal of one
 | Lab registration | Operator confirmation | Configured, screenshot pending |
 | Live authentication and baseline | Aggregate metrics extracted from live report | Verified, screenshot pending |
 | Watch startup and incremental cycle | Actual cropped screenshot and aggregate counts above | Observed |
-| Controlled ownership change | Actual redacted Entra Owners page; operator reported owner addition; actual cropped PowerShell aggregate result | Expected aggregate outcome observed; control-level and timing confirmation pending |
+| Controlled ownership change | Actual redacted Entra Owners page; operator reported owner addition; actual cropped PowerShell aggregate result | Expected aggregate and control-specific outcomes observed; exact trigger and latency pending |
 
 For future screenshots, include only a relevant app/command or an aggregate report. Crop or redact user identifiers, tenant identifiers, device codes, session tokens, URLs containing private identifiers, app object IDs and confidential details before sharing. Do not upload live JSON to GitHub.
 
