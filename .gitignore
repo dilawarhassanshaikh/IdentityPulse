@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+private-output/
+*.pem
+*.pfx
+*.token

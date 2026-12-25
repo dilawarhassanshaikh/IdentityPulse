@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use IdentityPulse in your research, please cite this software."
+type: software
+title: "IdentityPulse: Dependency-Aware Identity Security Posture Assessment"
+authors:
+  - family-names: "Shaikh"
+    given-names: "Dilawar"
+version: "0.1.0"
+repository-code: "https://github.com/dilawarhassanshaikh/IdentityPulse"
+license: Apache-2.0
+abstract: "Research prototype for dependency-aware selective identity security control evaluation, with an offline synthetic benchmark and a read-only Microsoft Entra ID lab connector."
+keywords:
+  - identity security
+  - continuous security assessment
+  - Microsoft Entra ID
+  - identity governance
+  - non-human identities
+  - security posture management
