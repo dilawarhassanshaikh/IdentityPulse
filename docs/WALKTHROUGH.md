@@ -45,7 +45,9 @@ Start-Process .\docs\index.html
 
 The operator confirmed the browser opened and displayed synthetic data. The dashboard replays the fixture output; it does not display live tenant data.
 
-[Open the standalone demonstration source](index.html). A screenshot of the operator's demo session is pending.
+[Open the standalone demonstration source](index.html). The later user-supplied PowerShell screenshot also shows the actual synthetic replay command's output (cropped below). The browser dashboard screenshot remains pending.
+
+![Actual synthetic replay console output from operator's machine](images/05-synthetic-replay-output.png)
 
 ## 4. Register the lab application in Microsoft Entra ID
 
@@ -127,7 +129,7 @@ Authenticate directly with Microsoft if prompted. Keep the process running. Unde
 
 Record the time of the change, first resulting assessment, affected controls, Graph request count and whether NHI-001 cleared. Stop with Ctrl+C when finished. Do not publish the raw report.
 
-**Expected result:** The next observed audit event or reconciliation causes the app ownership check to be evaluated and the finding to change from fail to pass. This is a hypothesis, not an observed test outcome. The initial watch session has now authenticated and produced output, as recorded below. The controlled ownership-change experiment has now begun; the detection result and latency measurements are pending.
+**Expected result:** The next observed audit event or reconciliation causes the app ownership check to be evaluated and the finding to change from fail to pass. This is a hypothesis, not an observed test outcome. The initial watch session has now authenticated and produced output, as recorded below. The controlled ownership-change experiment has now produced the expected aggregate result. Detection latency and specific trigger-path telemetry remain unmeasured.
 
 ### Observed watch-mode startup and incremental cycle — 2026-12-25
 
@@ -146,18 +148,31 @@ The lab operator reported adding an approved colleague as owner of one of the th
 
 ![Actual Entra application Owners page after operator-reported change, with identity information redacted](images/03-app-owner-added-redacted.webp)
 
-Expected isolated result: 37 passed, 3 failed (previously 36 passed, 4 failed), if no other changes occur. With the watch worker left running, a subsequent audit-triggered assessment or scheduled reconciliation may update the finding. The exact trigger, assessment outcome and elapsed time have not yet been verified. Restarting watch would create a new baseline and would not prove incremental detection.
+Expected isolated result: 37 passed, 3 failed (previously 36 passed, 4 failed), if no other changes occur. With the watch worker left running, a subsequent audit-triggered assessment or scheduled reconciliation may update the finding. The operator subsequently used a separate PowerShell session to read the existing watch report without rerunning the assessment. Restarting watch would create a new baseline and would not prove incremental detection.
+
+#### Observed post-change outcome — 2026-12-25
+
+![Actual PowerShell read of the watch report after ownership change, cropped to exclude local username](images/04-ownership-reassessment.png)
+
+| Metric | Before | After |
+|---|---:|---:|
+| Passed | 36 | 37 |
+| Failed | 4 | 3 |
+| Evaluated control instances | 40 (full baseline) | 4 (incremental result) |
+| Total retained instances | 40 | 40 |
+
+The observed aggregate outcome exactly matches the prediction for removal of one ownership violation, with 90% fewer evaluated control instances relative to the full baseline. Three credential-expiry instance checks are time-sensitive and always run in v0.1; the fourth evaluation is consistent with the changed ownership dependency. Aggregate screenshot evidence alone does not prove the specific instance or audit trigger, so control-level confirmation and audit-event timing are the next validation step. No API savings, detection latency, independent adoption or general enterprise performance claim is made.
 
 ## 7. Evidence log
 
 | Step | Evidence | Status |
 |---|---|---|
 | Windows prerequisites | Actual installation screenshot above | Verified |
-| Local project and demo | Operator confirmation; reproducible synthetic fixture | Completed, screenshot pending |
+| Local project and demo | Operator confirmation; actual cropped synthetic replay console output | Completed; browser screenshot pending |
 | Lab registration | Operator confirmation | Configured, screenshot pending |
 | Live authentication and baseline | Aggregate metrics extracted from live report | Verified, screenshot pending |
 | Watch startup and incremental cycle | Actual cropped screenshot and aggregate counts above | Observed |
-| Controlled ownership change | Actual redacted Entra Owners page; operator reported owner addition | Change performed; detection result pending |
+| Controlled ownership change | Actual redacted Entra Owners page; operator reported owner addition; actual cropped PowerShell aggregate result | Expected aggregate outcome observed; control-level and timing confirmation pending |
 
 For future screenshots, include only a relevant app/command or an aggregate report. Crop or redact user identifiers, tenant identifiers, device codes, session tokens, URLs containing private identifiers, app object IDs and confidential details before sharing. Do not upload live JSON to GitHub.
 
