@@ -192,3 +192,27 @@ For future screenshots, include only a relevant app/command or an aggregate repo
 ## Research limitations
 
 The current connector polls audit logs and refreshes full Graph snapshots before selectively evaluating control instances; it does not yet implement push event streaming, targeted API retrieval, or full transitive dependency propagation. The synthetic reduction is a count of control evaluations, not a measured reduction in API calls, detection latency or processing cost. The 6 requests observed in the initial snapshot are not a comparison baseline against a separate method. See [RESEARCH.md](RESEARCH.md) for the research design.
+
+
+## Experiment 002 — Live dashboard and collector recovery (2026-12-25)
+
+The operator launched the local dashboard and confirmed that report age refreshed every five seconds. Initial displayed findings were 37 passed and 3 failed. A second isolated application was confirmed ownerless in Entra and an approved owner was assigned. The dashboard initially retained the previous findings: the saved report was 969 seconds old, with a stale warning. The operator confirmed watch mode was not running. A restart attempt failed with `KeyError: 'IDENTITYPULSE_TENANT_ID'` because the new PowerShell session lacked configuration. After restoring configuration and restarting the collector, the dashboard displayed a fresh report timestamped 18:35:32 (operator local time), aged 22 seconds in the supplied screenshot.
+
+| Metric | Before | After recovery |
+|---|---:|---:|
+| Total instances | 40 | 40 |
+| Passed | 37 | 38 |
+| Failed | 3 | 2 |
+| Pass rate | 92.5% | 95% |
+| NHI-001 ownership passed | 1/3 | 2/3 |
+| NHI-002 credential expiry passed | 2/3 | 2/3 |
+| ID-001 passed | 34/34 | 34/34 |
+| Unknown | 0 | 0 |
+| Graph requests (reported) | 45 | 7 |
+| Latest evaluated instances | 40 | 40 |
+
+CA-001 remained unevaluated. The original baseline had four failed instances; two remain after the two ownership remediations (50% fewer failed instances in this lab). The Graph request counters are not comparable efficiency measurements across a restart. The 22-second report age is not detection latency. This experiment verifies dashboard rendering and recovery with fresh tenant data, not uninterrupted incremental or audit-triggered detection. A further controlled change with the collector continuously running is required. Screenshots were reviewed in the conversation; raw screenshots containing account and tenant identifiers are not published.
+
+### Next engineering milestones
+
+Add collector heartbeat, explicit online/offline and authentication status, friendly missing-configuration errors, separate poll and assessment timestamps, trigger telemetry and a unified startup workflow. These are planned, not implemented.
