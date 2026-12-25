@@ -127,7 +127,7 @@ Authenticate directly with Microsoft if prompted. Keep the process running. Unde
 
 Record the time of the change, first resulting assessment, affected controls, Graph request count and whether NHI-001 cleared. Stop with Ctrl+C when finished. Do not publish the raw report.
 
-**Expected result:** The next observed audit event or reconciliation causes the app ownership check to be evaluated and the finding to change from fail to pass. This is a hypothesis, not an observed test outcome. The initial watch session has now authenticated and produced output, as recorded below. The controlled ownership-change experiment and detection latency measurements are still pending.
+**Expected result:** The next observed audit event or reconciliation causes the app ownership check to be evaluated and the finding to change from fail to pass. This is a hypothesis, not an observed test outcome. The initial watch session has now authenticated and produced output, as recorded below. The controlled ownership-change experiment has now begun; the detection result and latency measurements are pending.
 
 ### Observed watch-mode startup and incremental cycle — 2026-12-25
 
@@ -140,6 +140,14 @@ Record the time of the change, first resulting assessment, affected controls, Gr
 
 The second cycle evaluated 92.5% fewer instances than the initial full cycle while retaining the same aggregate statuses. This screenshot does not establish which event triggered the subsequent cycle, independently validate all retained results, or show that an ownership change was detected. In v0.1, credential-expiry checks are always evaluated on assessment cycles; with three application registrations, these could account for all three evaluations. The implementation still retrieves a full Graph snapshot; no Graph request reduction or detection latency is inferred from this evidence.
 
+### Controlled application ownership change — 2026-12-25
+
+The lab operator reported adding an approved colleague as owner of one of the three previously ownerless test applications. The user-supplied Entra Owners page shows a member owner present following the change. To protect privacy, the app name, owner name, portrait, account/tenant-related text and job title have been redacted.
+
+![Actual Entra application Owners page after operator-reported change, with identity information redacted](images/03-app-owner-added-redacted.webp)
+
+Expected isolated result: 37 passed, 3 failed (previously 36 passed, 4 failed), if no other changes occur. With the watch worker left running, a subsequent audit-triggered assessment or scheduled reconciliation may update the finding. The exact trigger, assessment outcome and elapsed time have not yet been verified. Restarting watch would create a new baseline and would not prove incremental detection.
+
 ## 7. Evidence log
 
 | Step | Evidence | Status |
@@ -149,7 +157,7 @@ The second cycle evaluated 92.5% fewer instances than the initial full cycle whi
 | Lab registration | Operator confirmation | Configured, screenshot pending |
 | Live authentication and baseline | Aggregate metrics extracted from live report | Verified, screenshot pending |
 | Watch startup and incremental cycle | Actual cropped screenshot and aggregate counts above | Observed |
-| Controlled ownership change | Experiment described above | Pending; no result claimed |
+| Controlled ownership change | Actual redacted Entra Owners page; operator reported owner addition | Change performed; detection result pending |
 
 For future screenshots, include only a relevant app/command or an aggregate report. Crop or redact user identifiers, tenant identifiers, device codes, session tokens, URLs containing private identifiers, app object IDs and confidential details before sharing. Do not upload live JSON to GitHub.
 
