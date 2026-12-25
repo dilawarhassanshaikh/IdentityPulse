@@ -127,7 +127,18 @@ Authenticate directly with Microsoft if prompted. Keep the process running. Unde
 
 Record the time of the change, first resulting assessment, affected controls, Graph request count and whether NHI-001 cleared. Stop with Ctrl+C when finished. Do not publish the raw report.
 
-**Expected result:** The next observed audit event or reconciliation causes the app ownership check to be evaluated and the finding to change from fail to pass. This is a hypothesis, not an observed test outcome. The operator is authenticating for the next phase; detection latency and results are pending.
+**Expected result:** The next observed audit event or reconciliation causes the app ownership check to be evaluated and the finding to change from fail to pass. This is a hypothesis, not an observed test outcome. The initial watch session has now authenticated and produced output, as recorded below. The controlled ownership-change experiment and detection latency measurements are still pending.
+
+### Observed watch-mode startup and incremental cycle — 2026-12-25
+
+![Actual watch output, cropped to the two assessment lines; device sign-in instructions and code removed](images/02-live-watch-output.png)
+
+| Cycle | Instances evaluated | Active passed | Active failed |
+|---|---:|---:|---:|
+| Initial full assessment | 40 / 40 | 36 | 4 |
+| Subsequent incremental cycle | 3 / 40 | 36 | 4 |
+
+The second cycle evaluated 92.5% fewer instances than the initial full cycle while retaining the same aggregate statuses. This screenshot does not establish which event triggered the subsequent cycle, independently validate all retained results, or show that an ownership change was detected. In v0.1, credential-expiry checks are always evaluated on assessment cycles; with three application registrations, these could account for all three evaluations. The implementation still retrieves a full Graph snapshot; no Graph request reduction or detection latency is inferred from this evidence.
 
 ## 7. Evidence log
 
@@ -137,7 +148,8 @@ Record the time of the change, first resulting assessment, affected controls, Gr
 | Local project and demo | Operator confirmation; reproducible synthetic fixture | Completed, screenshot pending |
 | Lab registration | Operator confirmation | Configured, screenshot pending |
 | Live authentication and baseline | Aggregate metrics extracted from live report | Verified, screenshot pending |
-| Watch + controlled change | Experiment described above | In progress; no results claimed |
+| Watch startup and incremental cycle | Actual cropped screenshot and aggregate counts above | Observed |
+| Controlled ownership change | Experiment described above | Pending; no result claimed |
 
 For future screenshots, include only a relevant app/command or an aggregate report. Crop or redact user identifiers, tenant identifiers, device codes, session tokens, URLs containing private identifiers, app object IDs and confidential details before sharing. Do not upload live JSON to GitHub.
 
