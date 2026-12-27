@@ -82,3 +82,8 @@ See [CITATION.cff](CITATION.cff) for software citation metadata. The software is
 ## License
 
 Distributed under the [Apache License, Version 2.0](LICENSE).
+
+
+## Experiment 004 — Human identity lifecycle (27 December 2026)
+
+[Read the live experiment journal]( docs/EXPERIMENT-004.md) for user discovery, account disablement, direct role violation and remediation. Four selected change cycles evaluated 20/172 instances (88.4% fewer than full-instance evaluation); API savings and exact detection latency remain unverified.
