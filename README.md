@@ -35,6 +35,14 @@ The included fixture covers 50 users, one application and one baseline policy. I
 
 See the [Windows setup and live validation walkthrough](docs/WALKTHROUGH.md) for installation evidence, the synthetic replay, the verified aggregate live baseline, and ongoing controlled-change experiments.
 
+## Latest live lab milestone — 27 December 2026
+
+Five application lifecycle scenarios were observed in an authorized Entra test tenant: discovery, owner addition, owner removal, a second-app ownership change, and deletion. The four selected timed reports evaluated 60 of 174 full-comparator control instances (65.5% fewer); the final deletion report evaluated 4/42 (90.5% fewer). These counts are not API savings or a production benchmark.
+
+![Actual live dashboard after application deletion, with authentication details masked](docs/images/003e-app-deleted.webp)
+
+[Read the complete experiment journal with all five screenshots, timings and limitations](docs/EXPERIMENT-003.md).
+
 ## Live Entra lab
 
 Follow [the tenant setup and safety guide](docs/LAB.md). Authenticate using Microsoft device-code sign-in. Only use an authorized isolated lab.

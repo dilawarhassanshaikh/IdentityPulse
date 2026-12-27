@@ -57,6 +57,30 @@ Only the four timed reports above are used in the selected-report comparison. No
 - In 003D, the saved report recorded one new audit event and affected all 44 instances (34 ID-001, five NHI-001 and five NHI-002). The Entra audit entry showed a successful Add owner to application operation with both User and Application targets. The present collector retrieves audit IDs, not target semantics. Scheduled reconciliation overlapping an audit event is a plausible explanation, not a proven trigger; the flag was not recorded.
 - The Graph request counter is cumulative. The snapshot retrieval workload has not been optimized or independently benchmarked.
 
+## Screenshot evidence (actual lab output)
+
+The five operator-supplied screenshots below show actual live results, not mockups. 003E is cropped and the authentication/setup area is masked; the assessment data and console evaluation lines are unchanged. The other four captures show only aggregate dashboard data. No tenant or identity IDs are included.
+
+### 003A — Discovery
+
+![Actual dashboard: 44 instances, 40 passed, 4 failed](images/003a-discovery.webp)
+
+### 003B — Owner addition
+
+![Actual dashboard: 41 passed, 3 failed; 6 of 44 evaluated](images/003b-owner-added.webp)
+
+### 003C — Owner removal
+
+![Actual dashboard: 40 passed, 4 failed; 6 of 44 evaluated](images/003c-owner-removed.webp)
+
+### 003D — Second application ownership
+
+![Actual dashboard: 41 passed, 3 failed; full 44 of 44 evaluation](images/003d-full-assessment.webp)
+
+### 003E — Application deletion
+
+![Actual dashboard and redacted console: 42 instances, 39 passed, 3 failed; 4 of 42 evaluated](images/003e-app-deleted.webp)
+
 ## Next research phase
 
 Add explicit assessment triggers (including overlap), unique assessment IDs, heartbeat and authentication/collection status, timestamps and bounded local history, then repeat lifecycle tests with object-level full-assessment equivalence and correlated audit events. Subsequent research may evaluate targeted Graph retrieval and time-aware credential scheduling, with safe full reconciliation fallback. These are planned enhancements, not existing capabilities or established novel contributions.
