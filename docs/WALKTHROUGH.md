@@ -216,3 +216,7 @@ CA-001 remained unevaluated. The original baseline had four failed instances; tw
 ### Next engineering milestones
 
 Add collector heartbeat, explicit online/offline and authentication status, friendly missing-configuration errors, separate poll and assessment timestamps, trigger telemetry and a unified startup workflow. These are planned, not implemented.
+
+## Experiment 003 — Continuous application lifecycle validation (2026-12-27)
+
+See [Experiment 003 lab journal](EXPERIMENT-003.md) for the five observed discovery, remediation, regression, repeatability, and deletion scenarios, timed results, console evidence, code review and limitations. The deletion test removed two findings; the final report evaluated 4 of 42 retained instances. Across four selected timed reports, 60 of 174 comparator evaluations were performed (65.5% fewer). Exact audit triggers and independent equivalence remain unverified.
