@@ -220,3 +220,8 @@ Add collector heartbeat, explicit online/offline and authentication status, frie
 ## Experiment 003 — Continuous application lifecycle validation (2026-12-27)
 
 See [Experiment 003 lab journal](EXPERIMENT-003.md) for the five observed discovery, remediation, regression, repeatability, and deletion scenarios, timed results, five actual dashboard screenshots, console evidence, code review and limitations. The deletion test removed two findings; the final report evaluated 4 of 42 retained instances. Across four selected timed reports, 60 of 174 comparator evaluations were performed (65.5% fewer). Exact audit triggers and independent equivalence remain unverified.
+
+
+## Experiment 004 — Human identity lifecycle (27 December 2026)
+
+[Read the live experiment journal]( docs/EXPERIMENT-004.md) for user discovery, account disablement, direct role violation and remediation. Four selected change cycles evaluated 20/172 instances (88.4% fewer than full-instance evaluation); API savings and exact detection latency remain unverified.
